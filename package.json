@@ -12,7 +12,9 @@
     "prisma:migrate:reset": "prisma migrate reset --force",
     "prisma:studio": "prisma studio",
     "prisma:push": "prisma db push",
-    "get-ip": "node scripts/get-ip.js"
+    "get-ip": "node scripts/get-ip.js",
+    "demo:seed": "cross-env DATABASE_URL=file:./data/demo.db prisma db push --skip-generate && node scripts/seed-demo.js",
+    "demo": "cross-env DATABASE_URL=file:./data/demo.db node server.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

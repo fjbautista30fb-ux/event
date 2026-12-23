@@ -20,6 +20,44 @@ A web system for running school competition events over a local network. It comb
 - Organizers manage participants, judges, rubrics and criteria.
 - The facilitator page shows rankings per criterion, per category and overall, with printable views.
 
+## Screenshots
+
+All names and scores shown are sample data.
+
+### Team quiz
+
+**Quizmaster control**
+
+![Question control with the live question and team answers](docs/screenshots/question-control.jpg)
+
+**Team view**
+
+![Team screen with a question waiting for the timer](docs/screenshots/team-question.jpg)
+
+![Team screen with an answer marked correct](docs/screenshots/team-correct.jpg)
+
+**Ranking**
+
+![Team ranking](docs/screenshots/team-ranking.jpg)
+
+**Access code entry**
+
+![Access code entry screen](docs/screenshots/home.jpg)
+
+### Pageant judging
+
+**Judge scoring**
+
+![Judge scoring form](docs/screenshots/judge-scoring.jpg)
+
+**Scores per criterion**
+
+![Scores from three judges with averages](docs/screenshots/facilitator-scores.jpg)
+
+**Overall ranking**
+
+![Overall ranking for a category](docs/screenshots/overall-ranking.jpg)
+
 ## Built with
 
 - Next.js 16 (App Router) and React 19
@@ -84,6 +122,22 @@ npm run prisma:studio
 
 Criteria are inactive when created. Activate them so judges can see them.
 
+## Sample data
+
+To try the app with fictional data, run:
+
+```bash
+npm run demo:seed
+npm run demo
+```
+
+Stop `npm run dev` first, since both use port 3000. The demo uses a separate database (`prisma/data/demo.db`) and leaves yours untouched. Running `demo:seed` again resets the demo.
+
+| Sign in as | Page | Access codes |
+|---|---|---|
+| Team | `/` | `OWL123`, `FAL456`, `VIP135` and others printed by the seed |
+| Judge | `/judge` | `JDG001`, `JDG002`, `JDG003` |
+
 ## Pages
 
 | Page | For | Purpose |
@@ -115,4 +169,3 @@ This was built for a trusted local network. Do not expose it to the internet as 
 - Login and roles for organizer pages
 - Server-side checks for timing and answer locking
 - Pages for contests and pageant categories
-- Sample data for a quick demo
