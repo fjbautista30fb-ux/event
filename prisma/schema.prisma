@@ -1,0 +1,139 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  username  String   @unique
+  password  String
+  role      UserRole @default(FACILITATOR)
+  is_active Boolean  @default(true)
+}
+
+enum UserRole {
+  ADMIN
+  FACILITATOR
+}
+
+model Team {
+  id            Int       @id @default(autoincrement())
+  team_name     String
+  access_code   String    @unique
+  is_active     Boolean   @default(true)  // Changed from String to Boolean
+  answers       Answer[]
+}
+model Contest {
+  id            Int           @id @default(autoincrement())
+  contest       String
+  is_active     Boolean       @default(true)
+  questions     Question[]
+}
+
+model Question {
+  id            Int           @id @default(autoincrement())
+  contest_id    Int
+  question      String
+  type          QuestionType  @default(OPTION)
+  points        Int
+  is_active     Boolean       @default(true)
+  contest       Contest       @relation(fields: [contest_id], references: [id])
+  options       Option[]
+  answers       Answer[]
+}
+
+enum QuestionType {
+  OPTION
+  TEXT
+  FILE
+}
+
+model Option {
+  id              Int           @id @default(autoincrement())
+  question_id     Int
+  option          String
+  is_correct      Boolean       @default(false)
+  question        Question      @relation(fields: [question_id], references: [id])
+}
+
+model Answer {
+  id            Int           @id @default(autoincrement())
+  question_id   Int
+  answer        String
+  team_id       Int
+  is_correct    Boolean       @default(false)
+  question      Question      @relation(fields: [question_id], references: [id])
+  team          Team          @relation(fields: [team_id], references: [id])
+  
+  @@unique([question_id, team_id])
+}
+
+
+model PageantCategory{
+  id              Int                   @id @default(autoincrement())
+  category        String
+  is_active       Boolean               @default(true)
+  participants    PageantParticipant[]
+  categoryRubric  CategoryRubric[]
+}
+
+model CategoryRubric {
+  id                  Int               @id @default(autoincrement())
+  rubric_id           Int
+  rubric              Rubric            @relation(fields: [rubric_id], references: [id])
+  pageantCategory_id  Int
+  pageantCategory     PageantCategory   @relation(fields: [pageantCategory_id], references: [id])
+}
+
+model PageantParticipant {
+  id                Int               @id @default(autoincrement())
+  name              String
+  candidate_no      Int
+  pc_id             Int
+  pageantCategory   PageantCategory   @relation(fields: [pc_id], references: [id])
+  is_active         Boolean           @default(true)
+  scores            JudgeScore[]
+}
+
+model Judge {
+  id            Int           @id @default(autoincrement())
+  name          String
+  access_code   String
+  scores        JudgeScore[]
+}
+
+model Rubric {
+  id                Int               @id @default(autoincrement())
+  rubric            String
+  criteria          Criteria[]
+  categoryRubric    CategoryRubric[]
+}
+
+model Criteria {
+  id            Int           @id @default(autoincrement())
+  rubric_id     Int
+  citerion      String
+  points        Int
+  is_active     Boolean       @default(false)
+  rubric        Rubric        @relation(fields: [rubric_id], references: [id])
+  scores        JudgeScore[]
+}
+
+model JudgeScore {
+  id              Int               @id @default(autoincrement())
+  judge_id        Int
+  participant_id  Int
+  criteria_id     Int
+  score           Float?
+  judge           Judge             @relation(fields: [judge_id], references: [id])
+  participant     PageantParticipant @relation(fields: [participant_id], references: [id])
+  criteria        Criteria          @relation(fields: [criteria_id], references: [id])
+}
